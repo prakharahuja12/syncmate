@@ -1,0 +1,10 @@
+{
+  "note": "Placeholder Swiggy MCP tool list until verified against official Swiggy MCP docs",
+  "tools": [
+    { "name": "search_restaurants", "status": "TODO(verify)", "liveAllowed": true },
+    { "name": "get_menu", "status": "TODO(verify)", "liveAllowed": true },
+    { "name": "update_cart", "status": "TODO(verify)", "liveAllowed": true },
+    { "name": "place_order", "status": "TODO(verify)", "liveAllowed": false, "reason": "Never call live in prototype" },
+    { "name": "track_order", "status": "TODO(verify)", "liveAllowed": true }
+  ]
+}
