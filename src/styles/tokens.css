@@ -1,8 +1,15 @@
-/* Placeholder design tokens — replace with Figma tokens from 02-frontend-design-brief.md */
+/* Swiggy Campus Theme Tokens — matched to Swiggy Food / Bolt / 99 Store screenshots */
 :root {
-  --color-brand-primary: #fc8019;
-  --color-surface-dark: #111827;
-  --color-surface-light: #ffffff;
-  --color-text-primary: #111827;
-  --color-text-muted: #4b5563;
+  --swiggy-orange: #fc8019;
+  --swiggy-orange-dark: #e66a06;
+  --swiggy-plum-start: #4b123f;
+  --swiggy-plum-end: #7c1d4b;
+  --swiggy-green: #1ba672;
+  --swiggy-yellow-pill: #ffe11b;
+  --swiggy-99-surface: #f3f5ff;
+  --swiggy-canvas: #ffffff;
+  --swiggy-surface-muted: #f4f5f7;
+  --swiggy-ink: #16181d;
+  --swiggy-ink-muted: #5e636e;
+  --swiggy-border: #e5e7eb;
 }

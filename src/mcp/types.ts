@@ -23,8 +23,14 @@ export interface MenuItem {
   restaurantId: string;
   name: string;
   description: string;
+  category: 'Thali' | 'Burger' | 'Biryani' | 'Bowls' | 'Paratha';
   pricePaise: number;
+  originalPricePaise: number;
+  rating: string;
+  ratingCount: number;
   isVeg: boolean;
+  isBestseller?: boolean;
+  emoji: string;
   tag: string;
 }
 
