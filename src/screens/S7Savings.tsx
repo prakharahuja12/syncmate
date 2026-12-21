@@ -45,6 +45,19 @@ export function S7Savings() {
             <div className="text-[11px] text-[#5e636e]">Hot locker / runner pickup</div>
           </div>
         </div>
+
+        {/* Retention & Habit Loop Highlight */}
+        <div className="rounded-2xl border border-[#fc8019]/30 bg-[#fc8019]/10 p-3.5 flex items-center justify-between">
+          <div>
+            <div className="text-xs font-extrabold text-[#c95b00]">Skip-the-Mess Streak</div>
+            <div className="text-[11px] text-[#5e636e]">
+              4 drops this week · habit loop builds repeat AOV
+            </div>
+          </div>
+          <span className="rounded-full bg-[#ffe11b] px-2.5 py-1 text-xs font-black text-[#16181d]">
+            4x 🔥
+          </span>
+        </div>
       </div>
 
       <div className="space-y-2 pt-1">

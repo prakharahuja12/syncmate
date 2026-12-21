@@ -6,6 +6,9 @@ export function S8OpsDashboard() {
   const { tripCostPaise, setTripCostPaise, setScreen } = useAppStore();
   const batchOrders = 14;
   const econ = calculateBatchEconomics(batchOrders, tripCostPaise);
+  const batchAovPaise = batchOrders * 9900;
+  const soloMarginPaise = 9900 - econ.soloCostPerOrderPaise - 7500; // ₹99 - ₹42 delivery - ₹75 food cost
+  const batchMarginPaise = 9900 - econ.batchedCostPerOrderPaise - 7500;
 
   return (
     <div className="space-y-4">
@@ -30,7 +33,8 @@ export function S8OpsDashboard() {
         </div>
         <div className="text-2xl font-black text-[#ffe11b]">{econ.orderCount} Orders · 1 Rider</div>
         <div className="text-xs text-pink-100/90">
-          Restaurant receives consolidated batch 30 minutes ahead of dispatch.
+          Batch AOV: <strong>{formatRupees(batchAovPaise)}</strong> · Restaurant receives batch 30
+          min ahead.
         </div>
       </div>
 
@@ -40,14 +44,18 @@ export function S8OpsDashboard() {
           <div className="text-xl font-black text-[#5e636e] mt-0.5">
             {formatRupees(econ.soloCostPerOrderPaise)}
           </div>
-          <div className="text-[11px] text-slate-400">Typical ₹35–₹45</div>
+          <div className="text-[11px] text-rose-600 font-semibold">
+            Margin: {formatRupees(soloMarginPaise)}/order
+          </div>
         </div>
         <div className="rounded-2xl border border-[#1ba672]/40 bg-[#1ba672]/10 p-3.5">
           <div className="text-xs font-extrabold text-[#117a53]">Batched Cost / Order</div>
           <div className="text-xl font-black text-[#117a53] mt-0.5">
             {formatRupees(econ.batchedCostPerOrderPaise)}
           </div>
-          <div className="text-[11px] font-bold text-[#1ba672]">Under ₹10 target</div>
+          <div className="text-[11px] font-bold text-[#1ba672]">
+            Margin: +{formatRupees(batchMarginPaise)}/order
+          </div>
         </div>
       </div>
 
@@ -66,6 +74,24 @@ export function S8OpsDashboard() {
           className="mt-2 w-full accent-[#fc8019]"
         />
       </label>
+
+      {/* Campus Pilot Feasibility Card (for 70% Business Case / Execution criteria) */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-3.5 space-y-1.5">
+        <div className="text-xs font-extrabold uppercase tracking-wide text-[#fc8019]">
+          Campus Pilot Rollout Plan
+        </div>
+        <ul className="text-[11px] text-[#5e636e] space-y-1 list-disc pl-4">
+          <li>
+            <strong>Phase 1:</strong> Campus MoU + 1 Hostel (Hostel 4) + 1 Heated Gate Locker
+          </li>
+          <li>
+            <strong>Verification:</strong> College ID gate + Skip-the-Mess 10-meal retention pack
+          </li>
+          <li>
+            <strong>Fallback:</strong> &lt;10 orders at cutoff extends once by 10 min automatically
+          </li>
+        </ul>
+      </div>
 
       <button
         type="button"

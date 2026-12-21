@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useAppStore, type ProblemId } from '../state/appStore';
 
 const PROBLEMS: { id: ProblemId; title: string; detail: string }[] = [
@@ -20,6 +21,7 @@ const PROBLEMS: { id: ProblemId; title: string; detail: string }[] = [
 
 export function ProblemLens() {
   const { activeProblems } = useAppStore();
+  const [surveyStat, setSurveyStat] = useState('Campus survey: [plug in your %] skip solo orders due to fees');
 
   return (
     <section
@@ -57,6 +59,18 @@ export function ProblemLens() {
           );
         })}
       </ul>
+
+      <label className="block pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+        Primary Research Callout (for Video Intro)
+        <input
+          id="survey-stat-input"
+          name="surveyStat"
+          type="text"
+          value={surveyStat}
+          onChange={(e) => setSurveyStat(e.target.value)}
+          className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none"
+        />
+      </label>
     </section>
   );
 }
